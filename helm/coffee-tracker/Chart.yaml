@@ -1,0 +1,6 @@
+apiVersion: v2
+name: coffee-tracker
+description: A cloud-native Python FastAPI service for logging and analyzing specialty coffee, backed by Crossplane PostgreSQL.
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

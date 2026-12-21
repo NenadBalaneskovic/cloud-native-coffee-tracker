@@ -1,0 +1,33 @@
+apiVersion: apiextensions.crossplane.io/v2
+kind: CompositeResourceDefinition
+metadata:
+  name: coffeedatabases.database.coffeetracker.io
+spec:
+  scope: Namespaced
+  group: database.coffeetracker.io
+  names:
+    kind: CoffeeDatabase
+    plural: coffeedatabases
+  versions:
+    - name: v1alpha1
+      served: true
+      referenceable: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            spec:
+              type: object
+              properties:
+                storageSize:
+                  type: string
+                  default: "1Gi"
+                  description: Size of the PostgreSQL data volume
+                postgresImage:
+                  type: string
+                  default: "docker.io/library/postgres:16-alpine"
+                  description: PostgreSQL container image
+                credentialsSecret:
+                  type: string
+                  default: "coffee-postgres-credentials"
+                  description: Secret with POSTGRES_DB, POSTGRES_USER and POSTGRES_PASSWORD

@@ -1,0 +1,7 @@
+apiVersion: database.coffeetracker.io/v1alpha1
+kind: CoffeeDatabase
+metadata:
+  name: coffee-tracker-db
+  namespace: default
+spec:
+  storageSize: 1Gi

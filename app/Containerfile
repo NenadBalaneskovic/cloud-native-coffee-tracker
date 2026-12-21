@@ -1,0 +1,24 @@
+FROM docker.io/library/python:3.11-slim-bookworm
+
+LABEL org.opencontainers.image.title="Cloud-Native Coffee Tracker"
+LABEL org.opencontainers.image.version="1.0.0"
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+
+WORKDIR /app
+
+RUN groupadd --gid 1001 coffeeuser && \
+    useradd --uid 1001 --gid 1001 --shell /bin/bash --create-home coffeeuser
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY --chown=coffeeuser:coffeeuser main.py database.py models.py ./
+
+USER 1001
+EXPOSE 8000
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
