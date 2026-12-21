@@ -15,9 +15,6 @@ spec:
       releaseName: coffee-tracker
       valueFiles:
         - values.yaml
-      parameters:
-        - name: serviceMonitor.enabled
-          value: "true"
   destination:
     server: https://kubernetes.default.svc
     namespace: default
